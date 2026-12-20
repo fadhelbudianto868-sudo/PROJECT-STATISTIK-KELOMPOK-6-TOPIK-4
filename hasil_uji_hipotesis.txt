@@ -1,0 +1,40 @@
+================================================================
+UJI HIPOTESIS: HASH TABLE vs BINARY SEARCH (data berpasangan)
+================================================================
+Berkas data : hasil.csv
+n pasangan  : 30     alpha = 0.05
+H0 : mu_hash = mu_binary
+H1 : mu_hash < mu_binary  (uji satu arah kiri)
+
+[1] RINGKASAN SELISIH (Binary - Hash, ms)
+    mean   = 12.7608   median = 3.5352   SD = 38.7020
+    min    = 0.9722   maks   = 215.7811
+
+[2] UJI ASUMSI
+    Shapiro-Wilk selisih : W = 0.2684, p = 3.859e-11
+    Shapiro-Wilk Hash    : W = 0.7430, p = 7.031e-06
+    Shapiro-Wilk Binary  : W = 0.2693, p = 3.922e-11
+    Levene (Hash vs Binary): F = 1.7425, p = 0.1920
+    Skewness  Hash = 1.52   Binary = 5.05   Selisih = 5.05
+    Kesimpulan: selisih TIDAK berdistribusi normal (p < 0.05)
+
+[3] HASIL UJI (kiri: mu_hash < mu_binary)
+    Paired t-test (pembanding) : t = -1.8059, df = 29, p = 4.066e-02
+    Wilcoxon Signed-Rank       : W = 0.0, p = 9.313e-10
+    Uji utama (sesuai asumsi)  : Wilcoxon Signed-Rank (satu arah)
+    Nilai kritis t (alpha=0.05, df=29, satu arah kiri) = -1.6991
+    Aturan keputusan: p = 9.313e-10 < alpha = 0.05  ->  TOLAK H0
+
+[4] CONFIDENCE INTERVAL DAN EFFECT SIZE
+    CI 95% mean selisih (t)      : [-1.6908, 27.2124] ms
+    CI 95% median selisih (boot) : [3.0339, 4.9016] ms
+    Cohen's dz (berpasangan)     : 0.330
+    Rank-biserial correlation    : 1.000  (1 = Hash lebih cepat di semua pasangan)
+    Hash lebih cepat dari Binary : 80.6% (berdasarkan mean), 61.3% (berdasarkan median)
+    Jumlah run Hash < Binary     : 30 dari 30
+
+[5] ANALISIS SENSITIVITAS (tanpa outlier selisih, aturan IQR 1,5x)
+    Pasangan dipakai: 24 dari 30
+    Wilcoxon: W = 0.0, p = 5.960e-08
+    t-test  : t = -11.8654, p = 1.384e-11
+    Keputusan sama dengan analisis utama

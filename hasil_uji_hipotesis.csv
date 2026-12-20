@@ -1,0 +1,5 @@
+uji,statistik,df,p_value
+Shapiro-Wilk selisih,0.2683990611764169,,3.858889143325088e-11
+Levene Hash vs Binary,1.7425415263823922,,0.1920033687604301
+Paired t-test (kiri),-1.8059491442008158,29,0.04065821664221256
+Wilcoxon Signed-Rank (kiri),0.0,,9.313225746154785e-10
